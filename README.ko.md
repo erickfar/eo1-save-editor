@@ -13,8 +13,7 @@
 
 | 파일 | 용도 |
 |---|---|
-| **`EO1HD_SaveEditor_portable.zip`** | 편집기 본체 |
-| **`EO1HD_Extractor.zip`** | 게임 데이터 생성 (처음 한 번만) |
+| **`EO1HD_SaveEditor_portable.zip`** | **한 번만 다운로드**: 편집기와 추출기 |
 
 저장소를 clone 하거나 명령줄을 쓸 필요가 **없으며**, *Packages* 에서 받을 것도
 없습니다. 여기의 소스 코드는 수정하거나 Python 으로 실행하려는 분을 위한 것입니다
@@ -44,13 +43,11 @@
 
 ### 포터블 버전 사용 (일반적인 방법)
 
-1. **`EO1HD_SaveEditor_portable.zip`** 을 내려받아 압축을 풉니다.
-2. **`EO1HD_Extractor.zip`** 을 내려받아 안에 있는 **`EO1HD_Extractor.exe`**
-   를 같은 폴더에 복사합니다 (**파일 하나**이며 추가 압축 해제가 필요 없습니다).
-3. **`EO1HD_Extractor.exe`** 를 실행합니다.
+1. **`EO1HD_SaveEditor_portable.zip`** 을 내려받아 압축을 풉니다 (모두 같은 폴더).
+2. 안에 있는 **`EO1HD_Extractor.exe`** 를 실행합니다.
    - 게임 폴더는 자동으로 찾습니다 (없으면 "찾아보기…"로 선택).
    - **"모두 추출"** 을 누르고 1~2분 기다립니다.
-4. **`EO1HD_SaveEditor.exe`** 를 엽니다.
+3. **`EO1HD_SaveEditor.exe`** 를 엽니다.
 
 ```
 EO1HD_SaveEditor.exe        편집기

@@ -1152,7 +1152,7 @@ class Editor(tk.Tk):
         drawn = False
         if pf and os.path.exists(pf):
             try:
-                self._img = tk.PhotoImage(file=pf)
+                self._img = self._miniatura(pf, 190, 220)
                 c.create_image(100, 106, image=self._img)
                 drawn = True
             except Exception:
@@ -1160,6 +1160,24 @@ class Editor(tk.Tk):
         if not drawn:
             self._draw_placeholder(c, name, cls, hp, hpm, lvl)
         c.create_text(100, 236, text=T("lv_short", lvl=lvl), fill=ACCENT, font=("Segoe UI", 9, "bold"))
+
+    def _miniatura(self, ruta, ancho, alto):
+        """PhotoImage escalada para caber en ancho x alto (sin deformar).
+
+        Los retratos del juego son grandes; sin escalarlos se recortan.
+        """
+        try:
+            from PIL import Image, ImageTk
+            im = Image.open(ruta)
+            im.thumbnail((ancho, alto), Image.LANCZOS)
+            return ImageTk.PhotoImage(im)
+        except Exception:
+            img = tk.PhotoImage(file=ruta)
+            w, h = max(1, img.width()), max(1, img.height())
+            n = max(1, -(-w // ancho), -(-h // alto))
+            if n > 1:
+                img = img.subsample(n, n)
+            return img
 
     def _draw_placeholder(self, c, name, cls, hp, hpm, lvl):
         color = self.CLASS_COLORS[cls % len(self.CLASS_COLORS)]
@@ -1195,10 +1213,9 @@ class Editor(tk.Tk):
         for i, f in enumerate(files):
             pid = f[:-4]
             try:
-                big = tk.PhotoImage(file=os.path.join(pdir, f))
+                th = self._miniatura(os.path.join(pdir, f), 92, 112)
             except Exception:
                 continue
-            th = big.subsample(3, 3)
             self._thumb_refs.append(th)
             b = tk.Button(grid, image=th, bd=1, relief="flat", bg="#24262c",
                           activebackground="#3d4450",

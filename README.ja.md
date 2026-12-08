@@ -13,8 +13,7 @@
 
 | ファイル | 用途 |
 |---|---|
-| **`EO1HD_SaveEditor_portable.zip`** | エディタ本体 |
-| **`EO1HD_Extractor.zip`** | ゲームデータの生成（初回のみ） |
+| **`EO1HD_SaveEditor_portable.zip`** | **ダウンロードは 1 つだけ**: エディタと抽出器 |
 
 リポジトリの clone、コマンドライン、*Packages* からのダウンロードは**不要**です。
 ここのソースコードは、改造したい人・Python で動かしたい人向けです（[使い方](#使い方)）。
@@ -44,13 +43,11 @@
 
 ### ポータブル版を使う場合（通常）
 
-1. **`EO1HD_SaveEditor_portable.zip`** をダウンロードして展開します。
-2. **`EO1HD_Extractor.zip`** をダウンロードし、中の **`EO1HD_Extractor.exe`**
-   を同じフォルダにコピーします（**1 ファイルだけ**で、追加の展開は不要です）。
-3. **`EO1HD_Extractor.exe`** を実行します。
+1. **`EO1HD_SaveEditor_portable.zip`** をダウンロードして展開します（すべて同じ場所）。
+2. 中の **`EO1HD_Extractor.exe`** を実行します。
    - ゲームのフォルダは自動で検出されます（見つからない場合は「参照…」で選択）。
    - **「すべて抽出」** を押して 1〜2 分待ちます。
-4. **`EO1HD_SaveEditor.exe`** を開きます。
+3. **`EO1HD_SaveEditor.exe`** を開きます。
 
 ```
 EO1HD_SaveEditor.exe        エディタ

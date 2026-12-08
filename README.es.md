@@ -13,8 +13,10 @@ Los ejecutables están en la página de **[Releases](../../releases/latest)**:
 
 | Archivo | Para qué |
 |---|---|
-| **`EO1HD_SaveEditor_portable.zip`** | el editor |
-| **`EO1HD_Extractor.zip`** | genera los datos del juego (solo la primera vez) |
+| **`EO1HD_SaveEditor_portable.zip`** | **una sola descarga**: el editor **y** el extractor de datos |
+
+Dentro del ZIP vienen `EO1HD_SaveEditor.exe` (el editor) y `EO1HD_Extractor.exe`
+(el extractor). No hay que descargar nada más.
 
 **No hace falta** clonar el repositorio, ni usar la línea de comandos, ni descargar
 nada de *Packages*. El código fuente de este repositorio es para quien quiera
@@ -45,13 +47,11 @@ modificarlo o ejecutarlo con Python (ver [Uso](#uso)).
 
 ### Si usas el ejecutable portable (lo habitual)
 
-1. Descarga y descomprime **`EO1HD_SaveEditor_portable.zip`**.
-2. Descarga **`EO1HD_Extractor.zip`** y copia **`EO1HD_Extractor.exe`** dentro de esa
-   misma carpeta (es **un único archivo**, no hay que descomprimir nada más).
-3. Ejecuta **`EO1HD_Extractor.exe`**:
+1. Descarga y descomprime **`EO1HD_SaveEditor_portable.zip`** (todo va junto).
+2. Ejecuta **`EO1HD_Extractor.exe`**, que ya viene dentro:
    - detecta solo la carpeta del juego (si no, elígela con *Examinar…*),
    - pulsa **«Extraer todo»** y espera uno o dos minutos.
-4. Abre **`EO1HD_SaveEditor.exe`**.
+3. Abre **`EO1HD_SaveEditor.exe`**.
 
 Así quedará la carpeta:
 
@@ -96,7 +96,8 @@ ficheros opcionales `portraits/` o `itemnames.py`, la aplicación sigue funciona
 simplemente no muestra nombres de objetos ni retratos.
 
 Puedes generar esos datos **para uso personal** a partir de tu propia instalación del
-juego con el **extractor** (`EO1HD_Extractor.zip`): una ventana donde eliges la
+juego con el **extractor** (`EO1HD_Extractor.exe`, incluido en el paquete): una
+ventana donde eliges la
 carpeta del juego y pulsas *Extraer todo*. También puedes hacerlo a mano con los
 scripts de `herramientas/` (el extractor no es más que una ventana que los ejecuta).
 Esos ficheros están excluidos en `.gitignore` y no deben publicarse.

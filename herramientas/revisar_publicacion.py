@@ -196,7 +196,6 @@ def main():
     print("=" * 62)
     revisar_repo()
     revisar_zip("EO1HD_SaveEditor_portable.zip")
-    revisar_zip("EO1HD_Extractor.zip")
     revisar_exe(os.path.join(PROY, "desarrollo", "pack", "EO1HD_SaveEditor",
                              "EO1HD_SaveEditor.exe"), "editor")
     revisar_exe(os.path.join(REPO, "dist_ext2", "EO1HD_Extractor",

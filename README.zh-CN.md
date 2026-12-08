@@ -13,8 +13,7 @@
 
 | 文件 | 用途 |
 |---|---|
-| **`EO1HD_SaveEditor_portable.zip`** | 编辑器本体 |
-| **`EO1HD_Extractor.zip`** | 生成游戏数据（仅首次需要） |
+| **`EO1HD_SaveEditor_portable.zip`** | **只需一次下载**：编辑器与提取器 |
 
 **无需**克隆仓库、使用命令行，也**不需要**从 *Packages* 下载。这里的源代码是给
 想修改或用 Python 运行的人准备的（见[使用方法](#使用方法)）。
@@ -42,13 +41,11 @@
 
 ### 使用便携版（推荐）
 
-1. 下载并解压 **`EO1HD_SaveEditor_portable.zip`**。
-2. 下载 **`EO1HD_Extractor.zip`**，把里面的 **`EO1HD_Extractor.exe`** 复制到
-   同一个文件夹（**只有一个文件**，无需再解压）。
-3. 运行 **`EO1HD_Extractor.exe`**：
+1. 下载并解压 **`EO1HD_SaveEditor_portable.zip`**（所有文件在同一处）。
+2. 运行其中的 **`EO1HD_Extractor.exe`**：
    - 会自动检测游戏文件夹（若没有，请用「浏览…」选择）；
    - 点击**「全部提取」**，等待一到两分钟。
-4. 打开 **`EO1HD_SaveEditor.exe`**。
+3. 打开 **`EO1HD_SaveEditor.exe`**。
 
 ```
 EO1HD_SaveEditor.exe        编辑器

@@ -13,8 +13,10 @@ The executables are on the **[Releases](../../releases/latest)** page:
 
 | File | What it is |
 |---|---|
-| **`EO1HD_SaveEditor_portable.zip`** | the editor |
-| **`EO1HD_Extractor.zip`** | generates the game data (first run only) |
+| **`EO1HD_SaveEditor_portable.zip`** | **a single download**: the editor **and** the data extractor |
+
+The ZIP contains `EO1HD_SaveEditor.exe` (the editor) and `EO1HD_Extractor.exe`
+(the extractor). Nothing else to download.
 
 You **do not** need to clone the repository, use the command line, or download
 anything from *Packages*. The source code here is for anyone who wants to modify
@@ -45,13 +47,11 @@ it or run it with Python (see [Usage](#usage)).
 
 ### If you use the portable executable (the usual way)
 
-1. Download and unzip **`EO1HD_SaveEditor_portable.zip`**.
-2. Download **`EO1HD_Extractor.zip`** and copy **`EO1HD_Extractor.exe`** into that
-   same folder (it is **a single file**: there is nothing else to unzip).
-3. Run **`EO1HD_Extractor.exe`**:
+1. Download and unzip **`EO1HD_SaveEditor_portable.zip`** (everything stays together).
+2. Run **`EO1HD_Extractor.exe`**, which is already inside:
    - it detects the game folder by itself (otherwise pick it with *Browse…*),
    - press **"Extract everything"** and wait a minute or two.
-4. Run **`EO1HD_SaveEditor.exe`**.
+3. Run **`EO1HD_SaveEditor.exe`**.
 
 The folder will look like this:
 
@@ -95,7 +95,8 @@ optional `portraits/` or `itemnames.py` files, the application still works: it
 simply shows no item names or portraits.
 
 You may generate that data **for personal use** from your own game installation
-with the **extractor** (`EO1HD_Extractor.zip`): a small window where you pick the
+with the **extractor** (`EO1HD_Extractor.exe`, included in the package): a small
+window where you pick the
 game folder and press *Extract everything*. You can also run the scripts in
 `herramientas/` by hand (the extractor is just a window that runs them). Those files
 are excluded in `.gitignore` and must not be published.
