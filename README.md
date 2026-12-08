@@ -46,7 +46,8 @@ it or run it with Python (see [Usage](#usage)).
 ### If you use the portable executable (the usual way)
 
 1. Download and unzip **`EO1HD_SaveEditor_portable.zip`**.
-2. Download and unzip **`EO1HD_Extractor.zip`** **into the same folder**.
+2. Download **`EO1HD_Extractor.zip`** and copy **`EO1HD_Extractor.exe`** into that
+   same folder (it is **a single file**: there is nothing else to unzip).
 3. Run **`EO1HD_Extractor.exe`**:
    - it detects the game folder by itself (otherwise pick it with *Browse…*),
    - press **"Extract everything"** and wait a minute or two.
@@ -57,7 +58,7 @@ The folder will look like this:
 ```
 EO1HD_SaveEditor.exe        the editor
 EO1HD_Extractor.exe         generates the data (only needed the first time)
-_internal\                  ships with both executables
+_internal\                  ships with the editor only
 textlabels\  portraits\     created by the extractor
 itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
 ```

@@ -45,7 +45,8 @@
 ### ポータブル版を使う場合（通常）
 
 1. **`EO1HD_SaveEditor_portable.zip`** をダウンロードして展開します。
-2. **`EO1HD_Extractor.zip`** をダウンロードし、**同じフォルダ**に展開します。
+2. **`EO1HD_Extractor.zip`** をダウンロードし、中の **`EO1HD_Extractor.exe`**
+   を同じフォルダにコピーします（**1 ファイルだけ**で、追加の展開は不要です）。
 3. **`EO1HD_Extractor.exe`** を実行します。
    - ゲームのフォルダは自動で検出されます（見つからない場合は「参照…」で選択）。
    - **「すべて抽出」** を押して 1〜2 分待ちます。
@@ -54,7 +55,7 @@
 ```
 EO1HD_SaveEditor.exe        エディタ
 EO1HD_Extractor.exe         データ生成（初回のみ）
-_internal\                  両方の実行ファイルに付属
+_internal\                  エディタのみに付属
 textlabels\  portraits\     エクストラクタが作成
 itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
 ```

@@ -591,6 +591,20 @@ T = {
         "zh": "不提取，继续",
         "ko": "데이터 없이 계속",
     },
+    "data_running": {
+        "es": "Extractor abierto: los datos se cargarán al terminar.",
+        "en": "Extractor running: the data will load when it finishes.",
+        "ja": "抽出器を実行中です。終了するとデータが読み込まれます。",
+        "zh": "提取器运行中，完成后会自动加载数据。",
+        "ko": "추출기 실행 중입니다. 끝나면 데이터가 로드됩니다.",
+    },
+    "data_reloaded": {
+        "es": "Datos del juego cargados.",
+        "en": "Game data loaded.",
+        "ja": "ゲームデータを読み込みました。",
+        "zh": "游戏数据已加载。",
+        "ko": "게임 데이터를 불러왔습니다.",
+    },
     "data_open_folder": {
         "es": "Abrir la carpeta",
         "en": "Open folder",

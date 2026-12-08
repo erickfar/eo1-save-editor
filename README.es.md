@@ -46,7 +46,8 @@ modificarlo o ejecutarlo con Python (ver [Uso](#uso)).
 ### Si usas el ejecutable portable (lo habitual)
 
 1. Descarga y descomprime **`EO1HD_SaveEditor_portable.zip`**.
-2. Descarga y descomprime **`EO1HD_Extractor.zip`** **en la misma carpeta**.
+2. Descarga **`EO1HD_Extractor.zip`** y copia **`EO1HD_Extractor.exe`** dentro de esa
+   misma carpeta (es **un único archivo**, no hay que descomprimir nada más).
 3. Ejecuta **`EO1HD_Extractor.exe`**:
    - detecta solo la carpeta del juego (si no, elígela con *Examinar…*),
    - pulsa **«Extraer todo»** y espera uno o dos minutos.
@@ -57,7 +58,7 @@ Así quedará la carpeta:
 ```
 EO1HD_SaveEditor.exe        el editor
 EO1HD_Extractor.exe         genera los datos (solo hace falta la primera vez)
-_internal\                  acompaña a los dos ejecutables
+_internal\                  acompaña solo al editor
 textlabels\  portraits\     generados por el extractor
 itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
 ```

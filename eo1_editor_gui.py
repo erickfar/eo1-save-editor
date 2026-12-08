@@ -87,6 +87,12 @@ class Editor(tk.Tk):
             return
         self._dialogo_datos()
 
+    def _tras_extraer(self):
+        """El extractor termino: recarga los datos y refresca la interfaz."""
+        E.load_data(self.base_dir)
+        self.refresh()
+        self.var_status.set(T("data_reloaded"))
+
     def _dialogo_datos(self):
         dlg = tk.Toplevel(self)
         dlg.title(T("data_title"))
@@ -106,7 +112,18 @@ class Editor(tk.Tk):
 
         def abrir():
             try:
-                os.startfile(ruta)
+                import subprocess
+                import threading
+                dlg.destroy()
+                proceso = subprocess.Popen([ruta], cwd=os.path.dirname(ruta))
+                self.var_status.set(T("data_running"))
+
+                def esperar():
+                    proceso.wait()
+                    E.load_data(self.base_dir)
+                    self.after(0, self._tras_extraer)
+
+                threading.Thread(target=esperar, daemon=True).start()
             except Exception as exc:
                 messagebox.showerror(T("data_title"), str(exc), parent=dlg)
             dlg.destroy()

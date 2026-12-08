@@ -43,7 +43,8 @@
 ### 使用便携版（推荐）
 
 1. 下载并解压 **`EO1HD_SaveEditor_portable.zip`**。
-2. 下载 **`EO1HD_Extractor.zip`**，解压到**同一个文件夹**。
+2. 下载 **`EO1HD_Extractor.zip`**，把里面的 **`EO1HD_Extractor.exe`** 复制到
+   同一个文件夹（**只有一个文件**，无需再解压）。
 3. 运行 **`EO1HD_Extractor.exe`**：
    - 会自动检测游戏文件夹（若没有，请用「浏览…」选择）；
    - 点击**「全部提取」**，等待一到两分钟。
@@ -52,7 +53,7 @@
 ```
 EO1HD_SaveEditor.exe        编辑器
 EO1HD_Extractor.exe         生成数据（只需第一次）
-_internal\                  两个程序共用
+_internal\                  仅编辑器附带
 textlabels\  portraits\     由提取器生成
 itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
 ```

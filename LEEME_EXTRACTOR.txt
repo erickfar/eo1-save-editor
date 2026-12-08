@@ -9,22 +9,29 @@ extrae automaticamente para ti.
 
 Como se usa
 -----------
-1. Copia esta carpeta COMPLETA junto al editor:
+1. Ten el editor descomprimido en una carpeta:
       EO1HD_SaveEditor.exe
-      EO1HD_Extractor.exe          <- este programa
-      _internal\                    <- la carpeta que acompana a cada exe
+      _internal\
 
-2. Ejecuta EO1HD_Extractor.exe.
+2. Copia EO1HD_Extractor.exe EN ESA MISMA CARPETA:
+
+      EO1HD_SaveEditor.exe
+      EO1HD_Extractor.exe     <- este programa
+      _internal\
+
+3. Ejecuta EO1HD_Extractor.exe.
    - Detecta solo la carpeta del juego. Si no la encuentra, pulsa
-     "Examinar..." y eligela (carpeta que contiene "Etrian Odyssey_Data").
-   - Pulsa "Extraer todo".
-   - Espera: descarga el arbol de habilidades y extrae textos y retratos.
-     Tarda uno o dos minutos.
+     "Examinar..." y eligela (la carpeta que contiene "Etrian Odyssey_Data").
+   - Pulsa "Extraer todo" y espera uno o dos minutos.
 
-3. Cuando termine, abre EO1HD_SaveEditor.exe.
+4. Abre EO1HD_SaveEditor.exe. Si ya lo tenias abierto, cierra y vuelve a
+   abrirlo (o usa "Abrir el extractor" desde el aviso: al terminar, el
+   editor recarga los datos solo).
 
-Que genera (todo junto al programa)
------------------------------------
+No hay que descomprimir nada mas: este programa es un unico archivo.
+
+Que genera (junto a el, es decir, junto al editor)
+--------------------------------------------------
    textlabels\         textos del juego
    portraits\          retratos de los personajes
    itemnames.py        nombres de objetos (5 idiomas)
@@ -37,24 +44,28 @@ Que genera (todo junto al programa)
 Si algun paso falla
 -------------------
 - Comprueba que la carpeta del juego es la correcta.
-- El arbol de habilidades se descarga de Internet; si no hay conexion, ese paso
-  se puede repetir despues.
-- Se puede ejecutar cada paso por separado con los botones de arriba.
+- El arbol de habilidades se descarga de Internet; si no hay conexion, ese
+  paso se puede repetir despues.
+- Cada paso se puede repetir por separado con los botones de arriba.
 
 
 ----------------------------------------------------------------------------
 
 EO1 HD · DATA EXTRACTOR (English)
 =================================
-The editor needs data that only exists in your copy of the game (item names,
-skills, class names, portraits and prerequisites). This tool extracts it for you.
+The editor needs data that only exists in your copy of the game. This tool
+extracts it for you.
 
-1. Copy this whole folder next to the editor (EO1HD_SaveEditor.exe).
-2. Run EO1HD_Extractor.exe, check the game folder and press "Extraer todo"
-   (Extract everything). It takes a minute or two.
-3. Run the editor.
+1. Have the editor unzipped in a folder (EO1HD_SaveEditor.exe + _internal\).
+2. Copy EO1HD_Extractor.exe INTO that same folder.
+3. Run EO1HD_Extractor.exe, check the game folder and press "Extract
+   everything". It takes a minute or two.
+4. Run the editor again.
 
-Files are written next to the program: textlabels\, portraits\, itemnames.py,
-skillnames.py, classnames.py, itemstats.py, classequip.py, skilltree.py.
+It is a single file: there is nothing else to unzip. The data is written next
+to the program, that is, next to the editor: textlabels\, portraits\,
+itemnames.py, skillnames.py, classnames.py, itemstats.py, classequip.py and
+skilltree.py.
+
 The skill tree is downloaded from the Internet; if there is no connection you
 can repeat that step later.
