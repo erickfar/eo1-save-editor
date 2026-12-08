@@ -39,6 +39,25 @@
 ## 使用方法
 
 
+### 使用便携版（推荐）
+
+1. 下载并解压 **`EO1HD_SaveEditor_portable.zip`**（所有文件在同一处）。
+2. 运行其中的 **`EO1HD_Extractor.exe`**：
+   - 会自动检测游戏文件夹（若没有，请用「浏览…」选择）；
+   - 点击**「全部提取」**，等待一到两分钟。
+3. 打开 **`EO1HD_SaveEditor.exe`**。
+
+```
+EO1HD_SaveEditor.exe        编辑器
+EO1HD_Extractor.exe         生成数据（只需第一次）
+_internal\                  仅编辑器附带
+textlabels\  portraits\     由提取器生成
+itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
+```
+
+如果缺少数据，编辑器会在启动时提示，并提供**「打开提取器」**按钮。也可以用
+提取器上的各个按钮只重做某一步。
+
 ### 从源代码运行（进阶）
 
 **环境要求**
@@ -47,7 +66,7 @@
 - 编辑器本身**无需额外库**。
 - 仅提取数据需要：`pip install UnityPy`。
 
-**需要的文件**（前 4 个必需，只复制其中一个会报 `ModuleNotFoundError`）
+**需要的文件**（前 4 个必需；只复制一个会报 `ModuleNotFoundError`）
 
 | 文件 | 作用 |
 |---|---|
@@ -56,7 +75,6 @@
 | `levelup_data.py` | 成长表（缺少则无法重算等级） |
 | `eo1_editor_gui.py` | 编辑器窗口 |
 | `herramientas/` | 可选：提取游戏数据 |
-| `itemnames.py` 等 / `portraits/` | 可选：生成的数据 |
 
 **获取并运行**
 
@@ -72,37 +90,32 @@ python eo1_editor.py bag   "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bi
 python eo1_editor_gui.py             # 窗口（自动查找存档）
 ```
 
-**从命令行生成数据**（可选；没有数据时编辑器仍可用，但不显示名称和立绘）。
-在**仓库根目录**按顺序执行：
+**从命令行生成数据**（可选）。在**仓库根目录**按顺序执行：
 
 ```bash
 pip install UnityPy
-
-python herramientas/dump_textlabels.py     # 生成 textlabels/
-python herramientas/gen_itemnames.py       # itemnames.py
-python herramientas/gen_skillnames.py      # skillnames.py
-python herramientas/gen_classnames.py      # classnames.py
-python herramientas/gen_itemstats.py       # itemstats.py
-python herramientas/gen_classequip.py      # classequip.py
-python herramientas/extract_portraits.py   # 生成 portraits/
+python herramientas/dump_textlabels.py
+python herramientas/gen_itemnames.py
+python herramientas/gen_skillnames.py
+python herramientas/gen_classnames.py
+python herramientas/gen_itemstats.py
+python herramientas/gen_classequip.py
+python herramientas/extract_portraits.py
+python herramientas/gen_skilltree_wiki.py   # 需要 wiki_<class>.txt
 ```
-
-技能树（`skilltree.py`）由 `gen_skilltree_wiki.py` 生成，需要 `wiki_<class>.txt` 页面
-（窗口版提取器会自动下载）。
 
 **常见错误**
 
-| 提示 | 原因与解决 |
+| 提示 | 解决 |
 |---|---|
-| `No module named 'i18n'` | 只复制了编辑器 → 一并复制 `i18n.py` |
-| `No module named 'levelup_data'` | 缺少 `levelup_data.py`（无法重算等级） |
-| `No module named 'UnityPy'` | `pip install UnityPy`（仅工具需要） |
-| `No module named 'tkinter'` | Python 未装 Tcl/Tk → 重新安装 |
-| `no encuentro los nombres de objetos` | 先运行 `herramientas/gen_itemnames.py` |
-| `no encuentro textlabels\...` | 先运行 `herramientas/dump_textlabels.py` |
+| `No module named 'i18n'` | 一并复制 `i18n.py` |
+| `No module named 'levelup_data'` | 一并复制 `levelup_data.py` |
+| `No module named 'UnityPy'` | `pip install UnityPy`（仅工具） |
+| `No module named 'tkinter'` | 重装带 Tcl/Tk 的 Python |
+| `no encuentro los nombres de objetos` | 先运行 `gen_itemnames.py` |
+| `no encuentro textlabels\...` | 先运行 `dump_textlabels.py` |
 
 界面默认在 `%APPDATA%\SEGA\EOHD\Steam\<steamid>\` 查找存档。
-
 ## 关于游戏数据的重要说明
 
 本仓库和发布的程序都**不包含**任何归 ATLUS/SEGA 所有的素材。Release 中的 ZIP **只有程序**。
