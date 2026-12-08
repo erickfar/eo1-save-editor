@@ -58,11 +58,30 @@ class Extractor(tk.Tk):
         for ruta in (AQUI, os.path.join(AQUI, "herramientas")):
             if ruta not in sys.path:
                 sys.path.insert(0, ruta)
-        self.title("EO1 HD · Extractor de datos")
-        self.geometry("820x560")
+        import i18n
+        self.i18n = i18n
+        self.LANG = i18n.load_lang(AQUI)
+        self.geometry("880x600")
         self.configure(bg="#1e1f24")
+        self._vars = {}
         self._build()
+        self._idioma()
         self.juego_var.set(self.detectar())
+
+    def T(self, key, **kw):
+        """Texto traducido en el idioma actual."""
+        texto = self.i18n.get(self.LANG, key)
+        if not kw:
+            return texto
+        try:
+            return texto.format(**kw)
+        except Exception:
+            return texto
+
+    def _var(self, clave):
+        v = tk.StringVar()
+        self._vars[clave] = v
+        return v
 
     # ------------------------------------------------------------ interfaz
     def _build(self):
@@ -79,34 +98,43 @@ class Extractor(tk.Tk):
 
         cab = ttk.Frame(self, padding=(14, 12, 14, 4))
         cab.pack(fill="x")
-        ttk.Label(cab, text="Extractor de datos para el editor",
+        ttk.Label(cab, textvariable=self._var("heading"),
                   font=("Segoe UI", 14, "bold"), foreground="#c8a24a").pack(anchor="w")
-        ttk.Label(cab, style="Hint.TLabel",
-                  text="Genera los archivos que el editor necesita a partir de tu "
-                       "instalación del juego.").pack(anchor="w")
+        ttk.Label(cab, style="Hint.TLabel", textvariable=self._var("sub"),
+                  wraplength=840, justify="left").pack(anchor="w")
 
         juego = ttk.Frame(self, padding=(14, 6))
         juego.pack(fill="x")
-        ttk.Label(juego, text="Carpeta del juego:").pack(side="left")
+        ttk.Label(juego, textvariable=self._var("folder")).pack(side="left")
         self.juego_var = tk.StringVar()
         ttk.Entry(juego, textvariable=self.juego_var).pack(side="left", fill="x",
                                                            expand=True, padx=6)
-        ttk.Button(juego, text="Examinar…", command=self.elegir).pack(side="left")
-        ttk.Button(juego, text="Detectar", command=self.detectar).pack(side="left", padx=(6, 0))
+        ttk.Button(juego, textvariable=self._var("browse"),
+                   command=self.elegir).pack(side="left")
+        ttk.Button(juego, textvariable=self._var("detect"),
+                   command=self.detectar).pack(side="left", padx=(6, 0))
+
+        self.codigos = [c for c, _ in self.i18n.available()]
+        self.nombres = [n for _, n in self.i18n.available()]
+        self.lang_var = tk.StringVar()
+        combo = ttk.Combobox(juego, textvariable=self.lang_var, values=self.nombres,
+                             width=10, state="readonly")
+        combo.pack(side="left", padx=(10, 0))
+        combo.bind("<<ComboboxSelected>>", self._cambiar_idioma)
 
         botones = ttk.Frame(self, padding=(14, 8))
         botones.pack(fill="x")
-        self.btn_todo = ttk.Button(botones, text="Extraer todo",
+        self.btn_todo = ttk.Button(botones, textvariable=self._var("all"),
                                    command=lambda: self.lanzar("todo"))
         self.btn_todo.pack(side="left")
-        for texto, paso in (("Textos", "textos"), ("Nombres", "nombres"),
-                            ("Equipo por clase", "equipo"),
-                            ("Árbol de habilidades", "arbol"),
-                            ("Retratos", "retratos")):
-            ttk.Button(botones, text=texto,
-                       command=lambda p=paso: self.lanzar(p)).pack(side="left", padx=(6, 0))
+        for clave, paso in (("texts", "textos"), ("names", "nombres"),
+                            ("equip", "equipo"), ("tree", "arbol"),
+                            ("faces", "retratos")):
+            ttk.Button(botones, textvariable=self._var(clave),
+                       command=lambda p=paso: self.lanzar(p)).pack(side="left",
+                                                                  padx=(6, 0))
 
-        self.estado = tk.StringVar(value="Listo.")
+        self.estado = tk.StringVar()
         ttk.Label(self, textvariable=self.estado, style="Hint.TLabel",
                   padding=(14, 0)).pack(anchor="w")
 
@@ -120,8 +148,26 @@ class Extractor(tk.Tk):
         barra.pack(side="right", fill="y")
 
         ttk.Label(self, style="Hint.TLabel", padding=(14, 0, 14, 10),
-                  text="Los archivos se guardan junto a este programa. Coloca este "
-                       "extractor en la misma carpeta que el editor.").pack(anchor="w")
+                  textvariable=self._var("footer"), wraplength=840,
+                  justify="left").pack(anchor="w")
+
+    def _idioma(self):
+        """Aplica los textos del idioma actual a toda la ventana."""
+        self.title(self.T("ext_title"))
+        for clave in list(self._vars):
+            self._vars[clave].set(self.T("ext_" + clave))
+        try:
+            self.lang_var.set(dict(zip(self.codigos, self.nombres))[self.LANG])
+        except Exception:
+            pass
+        self.estado.set(self.T("ext_ready"))
+
+    def _cambiar_idioma(self, _evento=None):
+        indice = self.lang_var.current()
+        if 0 <= indice < len(self.codigos):
+            self.LANG = self.codigos[indice]
+            self.i18n.save_lang(AQUI, self.LANG)
+            self._idioma()
 
     # ------------------------------------------------------------ utilidades
     def escribir(self, texto):
@@ -138,18 +184,18 @@ class Extractor(tk.Tk):
             return ""
 
     def elegir(self):
-        r = filedialog.askdirectory(title="Carpeta de instalación de EOHD")
+        r = filedialog.askdirectory(title=self.T("ext_need_folder"))
         if r:
             self.juego_var.set(r)
 
     def lanzar(self, paso):
         juego = self.juego_var.get().strip()
         if not juego or not os.path.isdir(juego):
-            messagebox.showwarning("Falta la carpeta",
-                                   "Indica la carpeta donde está instalado EOHD.")
+            messagebox.showwarning(self.T("ext_need_folder"),
+                                   self.T("ext_need_folder_text"))
             return
         self.btn_todo.state(["disabled"])
-        self.estado.set("Trabajando…")
+        self.estado.set(self.T("ext_working"))
         hilo = threading.Thread(target=self._trabajar, args=(paso, juego), daemon=True)
         hilo.start()
 
@@ -168,12 +214,12 @@ class Extractor(tk.Tk):
                 self.paso_equipo()
             if paso in ("todo", "arbol"):
                 self.paso_arbol()
-            self.escribir("\n✔ Terminado.")
-            self.estado.set("Terminado.")
+            self.escribir("\n✔ " + self.T("ext_finished"))
+            self.estado.set(self.T("ext_done"))
             self._guardar_registro()
         except Exception:
-            self.escribir("\n✘ Error:\n" + traceback.format_exc())
-            self.estado.set("Error (ver el registro).")
+            self.escribir("\n✘ " + self.T("ext_error_log") + "\n" + traceback.format_exc())
+            self.estado.set(self.T("ext_error"))
             self._guardar_registro()
         finally:
             self.btn_todo.state(["!disabled"])
@@ -204,21 +250,21 @@ class Extractor(tk.Tk):
         return resultado
 
     def paso_textos(self, juego):
-        self.escribir("• Extrayendo textos del juego…")
+        self.escribir("• " + self.T("ext_log_texts"))
         import dump_textlabels
         self._capturar(dump_textlabels.main, juego)
 
     def paso_retratos(self, juego):
-        self.escribir("• Extrayendo retratos…")
+        self.escribir("• " + self.T("ext_log_faces"))
         import extract_portraits
         n = self._capturar(extract_portraits.main, juego)
         if n:
-            self.escribir(f"  ✔ {n} retratos guardados")
+            self.escribir("  ✔ " + self.T("ext_faces_ok", n=n))
         else:
-            self.escribir("  ✘ no se pudo extraer ningún retrato (ver arriba)")
+            self.escribir("  ✘ " + self.T("ext_faces_none"))
 
     def paso_nombres(self):
-        self.escribir("• Generando nombres (objetos, habilidades, clases)…")
+        self.escribir("• " + self.T("ext_log_names"))
         import gen_itemnames
         import gen_skillnames
         import gen_classnames
@@ -227,25 +273,25 @@ class Extractor(tk.Tk):
             self._capturar(mod.main)
 
     def paso_equipo(self):
-        self.escribir("• Generando restricciones de equipo por clase…")
+        self.escribir("• " + self.T("ext_log_equip"))
         import eo1_editor as E
         E.load_data(AQUI)
         import gen_classequip
         self._capturar(gen_classequip.main)
 
     def paso_arbol(self):
-        self.escribir("• Descargando el árbol de habilidades…")
+        self.escribir("• " + self.T("ext_log_tree"))
         for cls, (pagina, archivo) in WIKI.items():
             if os.path.exists(archivo):
-                self.escribir(f"  {archivo} ya existe")
+                self.escribir("  " + self.T("ext_log_exists", archivo=archivo))
                 continue
             url = "https://r.jina.ai/https://etrianodyssey.wiki/wiki/" + pagina
             peticion = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(peticion, timeout=60) as r:
                 texto = r.read().decode("utf-8", "replace")
             io.open(archivo, "w", encoding="utf-8", newline="\n").write(texto)
-            self.escribir(f"  {archivo} descargado")
-        self.escribir("• Generando skilltree.py…")
+            self.escribir("  " + self.T("ext_log_downloaded", archivo=archivo))
+        self.escribir("• " + self.T("ext_log_tree_gen"))
         import eo1_editor as E
         E.load_data(AQUI)
         import gen_skilltree_wiki

@@ -656,6 +656,158 @@ T = {
         "zh": "游戏数据已加载：{n} 个物品",
         "ko": "게임 데이터 로드됨: {n}개 아이템",
     },
+    # ---------------------------------------------------------------- extractor
+    "ext_title": {
+        "es": "EO1 HD · Extractor de datos",
+        "en": "EO1 HD · Data extractor",
+        "ja": "EO1 HD · データ抽出器",
+        "zh": "EO1 HD · 数据提取器",
+        "ko": "EO1 HD · 데이터 추출기",
+    },
+    "ext_heading": {
+        "es": "Extractor de datos para el editor",
+        "en": "Data extractor for the editor",
+        "ja": "エディタ用データ抽出器",
+        "zh": "编辑器数据提取器",
+        "ko": "편집기용 데이터 추출기",
+    },
+    "ext_sub": {
+        "es": "Genera los archivos que el editor necesita a partir de tu instalación del juego.",
+        "en": "Builds the files the editor needs from your game installation.",
+        "ja": "ゲームのインストールから、エディタが必要とするファイルを生成します。",
+        "zh": "从你的游戏安装中生成编辑器所需的文件。",
+        "ko": "게임 설치 폴더에서 편집기에 필요한 파일을 생성합니다.",
+    },
+    "ext_folder": {
+        "es": "Carpeta del juego:", "en": "Game folder:",
+        "ja": "ゲームのフォルダ:", "zh": "游戏文件夹：", "ko": "게임 폴더:",
+    },
+    "ext_browse": {
+        "es": "Examinar…", "en": "Browse…",
+        "ja": "参照…", "zh": "浏览…", "ko": "찾아보기…",
+    },
+    "ext_detect": {
+        "es": "Detectar", "en": "Detect",
+        "ja": "自動検出", "zh": "自动检测", "ko": "자동 찾기",
+    },
+    "ext_all": {
+        "es": "Extraer todo", "en": "Extract everything",
+        "ja": "すべて抽出", "zh": "全部提取", "ko": "모두 추출",
+    },
+    "ext_texts": {
+        "es": "Textos", "en": "Texts", "ja": "テキスト", "zh": "文本", "ko": "텍스트",
+    },
+    "ext_faces": {
+        "es": "Retratos", "en": "Portraits", "ja": "立ち絵", "zh": "立绘", "ko": "일러스트",
+    },
+    "ext_names": {
+        "es": "Nombres", "en": "Names", "ja": "名称", "zh": "名称", "ko": "이름",
+    },
+    "ext_equip": {
+        "es": "Equipo por clase", "en": "Equipment per class",
+        "ja": "クラス別装備", "zh": "各职业装备", "ko": "직업별 장비",
+    },
+    "ext_tree": {
+        "es": "Árbol de habilidades", "en": "Skill tree",
+        "ja": "スキルツリー", "zh": "技能树", "ko": "스킬 트리",
+    },
+    "ext_lang": {
+        "es": "Idioma:", "en": "Language:", "ja": "言語:", "zh": "语言：", "ko": "언어:",
+    },
+    "ext_footer": {
+        "es": "Los archivos se guardan junto a este programa. Coloca el extractor en la misma carpeta que el editor.",
+        "en": "Files are saved next to this program. Keep the extractor in the same folder as the editor.",
+        "ja": "ファイルはこのプログラムの隣に保存されます。エディタと同じフォルダに置いてください。",
+        "zh": "文件保存在此程序旁边。请把提取器放在编辑器同一个文件夹。",
+        "ko": "파일은 이 프로그램 옆에 저장됩니다. 편집기와 같은 폴더에 두세요.",
+    },
+    "ext_ready": {
+        "es": "Listo.", "en": "Ready.", "ja": "準備完了。", "zh": "就绪。", "ko": "준비됨.",
+    },
+    "ext_working": {
+        "es": "Trabajando…", "en": "Working…",
+        "ja": "処理中…", "zh": "处理中…", "ko": "작업 중…",
+    },
+    "ext_done": {
+        "es": "Terminado.", "en": "Finished.", "ja": "完了。", "zh": "完成。", "ko": "완료.",
+    },
+    "ext_error": {
+        "es": "Error (ver el registro).", "en": "Error (see the log).",
+        "ja": "エラー（ログを参照）。", "zh": "错误（请查看日志）。", "ko": "오류(로그 참조).",
+    },
+    "ext_need_folder": {
+        "es": "Falta la carpeta", "en": "Folder missing",
+        "ja": "フォルダがありません", "zh": "缺少文件夹", "ko": "폴더 없음",
+    },
+    "ext_need_folder_text": {
+        "es": "Indica la carpeta donde está instalado EOHD.",
+        "en": "Select the folder where EOHD is installed.",
+        "ja": "EOHD のインストール先フォルダを指定してください。",
+        "zh": "请选择 EOHD 安装所在的文件夹。",
+        "ko": "EOHD 가 설치된 폴더를 지정하세요.",
+    },
+    "ext_log_texts": {
+        "es": "Extrayendo textos del juego…", "en": "Extracting game texts…",
+        "ja": "ゲームのテキストを抽出中…", "zh": "正在提取游戏文本…", "ko": "게임 텍스트 추출 중…",
+    },
+    "ext_log_faces": {
+        "es": "Extrayendo retratos…", "en": "Extracting portraits…",
+        "ja": "立ち絵を抽出中…", "zh": "正在提取立绘…", "ko": "일러스트 추출 중…",
+    },
+    "ext_log_names": {
+        "es": "Generando nombres (objetos, habilidades, clases)…",
+        "en": "Building names (items, skills, classes)…",
+        "ja": "名称を生成中（アイテム・スキル・クラス）…",
+        "zh": "正在生成名称（物品、技能、职业）…",
+        "ko": "이름 생성 중 (아이템, 스킬, 직업)…",
+    },
+    "ext_log_equip": {
+        "es": "Generando restricciones de equipo por clase…",
+        "en": "Building per-class equipment rules…",
+        "ja": "クラス別の装備制限を生成中…",
+        "zh": "正在生成各职业装备限制…",
+        "ko": "직업별 장비 제한 생성 중…",
+    },
+    "ext_log_tree": {
+        "es": "Descargando el árbol de habilidades…",
+        "en": "Downloading the skill tree…",
+        "ja": "スキルツリーをダウンロード中…",
+        "zh": "正在下载技能树…",
+        "ko": "스킬 트리 다운로드 중…",
+    },
+    "ext_log_tree_gen": {
+        "es": "Generando skilltree.py…", "en": "Building skilltree.py…",
+        "ja": "skilltree.py を生成中…", "zh": "正在生成 skilltree.py…",
+        "ko": "skilltree.py 생성 중…",
+    },
+    "ext_log_exists": {
+        "es": "{archivo} ya existe", "en": "{archivo} already exists",
+        "ja": "{archivo} は既にあります", "zh": "{archivo} 已存在", "ko": "{archivo} 이미 있음",
+    },
+    "ext_log_downloaded": {
+        "es": "{archivo} descargado", "en": "{archivo} downloaded",
+        "ja": "{archivo} をダウンロードしました", "zh": "{archivo} 已下载",
+        "ko": "{archivo} 다운로드됨",
+    },
+    "ext_faces_ok": {
+        "es": "{n} retratos guardados", "en": "{n} portraits saved",
+        "ja": "{n} 枚の立ち絵を保存しました", "zh": "已保存 {n} 张立绘",
+        "ko": "{n}개 일러스트 저장됨",
+    },
+    "ext_faces_none": {
+        "es": "no se pudo extraer ningún retrato (ver arriba)",
+        "en": "no portrait could be extracted (see above)",
+        "ja": "立ち絵を 1 枚も抽出できませんでした（上記参照）",
+        "zh": "未能提取任何立绘（见上文）",
+        "ko": "일러스트를 하나도 추출하지 못했습니다 (위 참조)",
+    },
+    "ext_finished": {
+        "es": "Terminado.", "en": "Done.",
+        "ja": "完了しました。", "zh": "已完成。", "ko": "완료되었습니다.",
+    },
+    "ext_error_log": {
+        "es": "Error:", "en": "Error:", "ja": "エラー:", "zh": "错误：", "ko": "오류:",
+    },
     "data_open_folder": {
         "es": "Abrir la carpeta",
         "en": "Open folder",
