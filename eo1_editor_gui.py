@@ -87,6 +87,8 @@ class Editor(tk.Tk):
         """Avisa solo si falta lo importante; los retratos son opcionales."""
         faltan, hay = self._estado_datos()
         if not faltan:
+            self.var_status.set(T("data_ok_status",
+                                  n=len(getattr(E, "NAMES", {}) or {})))
             return
         if i18n.load_setting(self.base_dir, "data_ok", False):
             return

@@ -649,6 +649,13 @@ T = {
         "zh": "缺少立绘（可选）：运行提取器即可获取。",
         "ko": "일러스트 없음(선택): 추출기를 실행하세요.",
     },
+    "data_ok_status": {
+        "es": "Datos del juego cargados: {n} objetos.",
+        "en": "Game data loaded: {n} items.",
+        "ja": "ゲームデータ読み込み済み: {n} アイテム",
+        "zh": "游戏数据已加载：{n} 个物品",
+        "ko": "게임 데이터 로드됨: {n}개 아이템",
+    },
     "data_open_folder": {
         "es": "Abrir la carpeta",
         "en": "Open folder",
