@@ -1,0 +1,59 @@
+# Nada de datos del juego ni personales
+*.bin
+*.sav
+*.bak
+before_exp.bin
+pre_skilltest.bin
+
+# Certificado de firma (CLAVE PRIVADA) - NUNCA subir
+*.pfx
+*.cer
+signing/
+
+# Arte y textos extraidos del juego - NUNCA subir
+portraits/
+portraits_out/
+textlabels/
+masterdata_out/
+il2cppdumper/
+*.bundle
+
+# Nombres de objetos localizados (texto del juego)
+itemnames.py
+
+# Volcados de depuracion
+*.log
+cdb*.log
+keyhunt.log
+run*.log
+
+# Artefactos de compilacion
+build*/
+dist*/
+*.spec
+__pycache__/
+*.pyc
+pack/
+*.zip
+
+# Editor
+.vscode/
+.idea/
+
+# Configuracion local del usuario (idioma elegido)
+settings.json
+
+# Nombres de habilidades localizados (texto del juego)
+skillnames.py
+
+# Restricciones de clase por objeto (deducidas de guias)
+classequip.py
+
+# Bonus de objetos (datos del juego)
+itemstats.py
+
+# Requisitos de habilidades (datos del juego)
+skilltree.py
+classnames.py
+# Paginas de la wiki descargadas (texto de terceros)
+wiki_*.txt
