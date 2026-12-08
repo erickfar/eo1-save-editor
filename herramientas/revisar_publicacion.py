@@ -69,6 +69,8 @@ def revisar_repo():
 
     personales = []
     for a in archivos:
+        if os.path.basename(a) == "revisar_publicacion.py":
+            continue  # contiene el patron de busqueda por definicion
         ruta = os.path.join(REPO, a)
         if not os.path.isfile(ruta) or os.path.getsize(ruta) > 2_000_000:
             continue
