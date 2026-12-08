@@ -170,11 +170,21 @@ class Extractor(tk.Tk):
                 self.paso_arbol()
             self.escribir("\n✔ Terminado.")
             self.estado.set("Terminado.")
+            self._guardar_registro()
         except Exception:
             self.escribir("\n✘ Error:\n" + traceback.format_exc())
             self.estado.set("Error (ver el registro).")
+            self._guardar_registro()
         finally:
             self.btn_todo.state(["!disabled"])
+
+    def _guardar_registro(self):
+        """Deja extraccion.log junto al programa (para poder revisarlo)."""
+        try:
+            with io.open("extraccion.log", "w", encoding="utf-8") as f:
+                f.write(self.log.get("1.0", "end"))
+        except Exception:
+            pass
 
     # ------------------------------------------------------------ pasos
     def _capturar(self, fn, *args):

@@ -55,19 +55,23 @@ class Editor(tk.Tk):
         self.after(400, self._check_data)
 
     # ---------------------------------------------------------------- datos
-    def _datos_faltan(self):
-        """Lista de datos que faltan (objetos, habilidades o retratos)."""
-        faltan = []
-        if not getattr(E, "NAMES", None):
-            faltan.append("objetos")
-        if not getattr(E, "SKILL_NAMES", None):
-            faltan.append("habilidades")
+    def _estado_datos(self):
+        """Devuelve (faltan, encontrados) con las claves: items, skills, faces."""
+        faltan, hay = [], []
+        (faltan if not getattr(E, "NAMES", None) else hay).append("items")
+        (faltan if not getattr(E, "SKILL_NAMES", None) else hay).append("skills")
         carpeta = os.path.join(self.base_dir, "portraits")
         tiene = (os.path.isdir(carpeta)
                  and any(n.lower().endswith(".png") for n in os.listdir(carpeta)))
-        if not tiene:
-            faltan.append("retratos")
-        return faltan
+        (hay if tiene else faltan).append("faces")
+        return faltan, hay
+
+    def _datos_faltan(self):
+        return self._estado_datos()[0]
+
+    def _nombre_dato(self, clave):
+        return T({"items": "data_items", "skills": "data_skills",
+                  "faces": "data_faces"}[clave])
 
     def _ruta_extractor(self):
         for candidato in (os.path.join(self.base_dir, "EO1HD_Extractor.exe"),
@@ -80,12 +84,18 @@ class Editor(tk.Tk):
         return ""
 
     def _check_data(self):
-        """Si faltan datos, ofrece abrir el extractor una sola vez."""
-        if not self._datos_faltan():
+        """Avisa solo si falta lo importante; los retratos son opcionales."""
+        faltan, hay = self._estado_datos()
+        if not faltan:
             return
         if i18n.load_setting(self.base_dir, "data_ok", False):
             return
-        self._dialogo_datos()
+        importantes = [c for c in faltan if c in ("items", "skills")]
+        if not importantes:
+            # solo faltan los retratos: no molestar con una ventana
+            self.var_status.set(T("data_no_faces"))
+            return
+        self._dialogo_datos(faltan, hay)
 
     def _tras_extraer(self):
         """El extractor termino: recarga los datos y refresca la interfaz."""
@@ -93,7 +103,7 @@ class Editor(tk.Tk):
         self.refresh()
         self.var_status.set(T("data_reloaded"))
 
-    def _dialogo_datos(self):
+    def _dialogo_datos(self, faltan=("items", "skills", "faces"), hay=()):
         dlg = tk.Toplevel(self)
         dlg.title(T("data_title"))
         dlg.configure(bg=BG)
@@ -103,7 +113,13 @@ class Editor(tk.Tk):
         marco = ttk.Frame(dlg, padding=16)
         marco.pack(fill="both", expand=True)
         ttk.Label(marco, text=T("data_title"), style="Title.TLabel").pack(anchor="w")
-        ttk.Label(marco, text=T("data_text"), style="Hint.TLabel",
+
+        detalle = ", ".join(self._nombre_dato(c) for c in faltan)
+        texto = T("data_text") + "\n\n" + T("data_missing_list", lista=detalle)
+        if hay:
+            texto += "\n" + T("data_found_list",
+                              lista=", ".join(self._nombre_dato(c) for c in hay))
+        ttk.Label(marco, text=texto, style="Hint.TLabel",
                   justify="left", wraplength=460).pack(anchor="w", pady=(8, 14))
 
         botones = ttk.Frame(marco)
@@ -134,7 +150,23 @@ class Editor(tk.Tk):
             except Exception:
                 pass
 
+        def recargar():
+            E.load_data(self.base_dir)
+            quedan, _ = self._estado_datos()
+            if quedan:
+                messagebox.showinfo(
+                    T("data_title"),
+                    T("data_still_missing",
+                      lista=", ".join(self._nombre_dato(c) for c in quedan)),
+                    parent=dlg)
+            else:
+                self.refresh()
+                self.var_status.set(T("data_reloaded"))
+                dlg.destroy()
+
         ttk.Button(botones, text=T("data_open_folder"), command=carpeta).pack(side="left")
+        ttk.Button(botones, text=T("data_reload"), command=recargar).pack(side="left",
+                                                                          padx=(6, 0))
         b = ttk.Button(botones, text=T("data_run"), command=abrir)
         b.pack(side="right")
         if not ruta:

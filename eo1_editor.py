@@ -294,50 +294,53 @@ MODULOS_DATOS = ("itemnames", "skillnames", "classnames", "itemstats",
 def load_data(folder=None):
     """Carga los datos del juego desde 'folder' (por defecto, junto a este archivo).
 
+    Lee los archivos directamente (exec) en vez de depender del sistema de
+    importacion: dentro del ejecutable empaquetado puede comportarse distinto.
     Devuelve un diccionario indicando que modulos se encontraron.
     """
     global _NAMES_RAW, _SKILLS_RAW, _CLASS_MALE, _CLASS_FEMALE, _STATS_RAW
     global _CLASSEQ_ALLOWED, SKILL_REQS
-    import importlib
     import os as _os
     import sys as _sys
 
-    carpeta = folder or _os.path.dirname(_os.path.abspath(__file__))
-    if carpeta and _os.path.abspath(carpeta) not in _sys.path:
-        _sys.path.insert(0, _os.path.abspath(carpeta))
+    carpeta = _os.path.abspath(folder or _os.path.dirname(_os.path.abspath(__file__)))
+    if carpeta not in _sys.path:
+        _sys.path.insert(0, carpeta)
 
-    encontrados = {}
-
-    def _mod(nombre):
+    def _cargar(nombre):
+        """Devuelve el namespace del archivo nombre.py, o None."""
+        ruta = _os.path.join(carpeta, nombre + ".py")
+        if _os.path.isfile(ruta):
+            try:
+                ns = {"__name__": nombre, "__file__": ruta}
+                with open(ruta, encoding="utf-8") as f:
+                    exec(compile(f.read(), ruta, "exec"), ns)
+                return ns
+            except Exception:
+                pass
         try:
-            return importlib.import_module(nombre)
+            import importlib
+            return vars(importlib.import_module(nombre))
         except Exception:
             return None
 
-    m = _mod("itemnames")
-    _NAMES_RAW = getattr(m, "NAMES", {}) if m else {}
-    encontrados["itemnames"] = bool(_NAMES_RAW)
+    encontrados = {}
 
-    m = _mod("skillnames")
-    _SKILLS_RAW = getattr(m, "SKILLS", {}) if m else {}
-    encontrados["skillnames"] = bool(_SKILLS_RAW)
+    def _tabla(nombre, clave):
+        ns = _cargar(nombre)
+        valor = (ns or {}).get(clave)
+        encontrados[nombre] = bool(valor)
+        return valor or {}
 
-    m = _mod("classnames")
-    _CLASS_MALE = getattr(m, "MALE", {}) if m else {}
-    _CLASS_FEMALE = getattr(m, "FEMALE", {}) if m else {}
+    _NAMES_RAW = _tabla("itemnames", "NAMES")
+    _SKILLS_RAW = _tabla("skillnames", "SKILLS")
+    ns = _cargar("classnames") or {}
+    _CLASS_MALE = ns.get("MALE") or {}
+    _CLASS_FEMALE = ns.get("FEMALE") or {}
     encontrados["classnames"] = bool(_CLASS_MALE)
-
-    m = _mod("itemstats")
-    _STATS_RAW = getattr(m, "STATS", {}) if m else {}
-    encontrados["itemstats"] = bool(_STATS_RAW)
-
-    m = _mod("classequip")
-    _CLASSEQ_ALLOWED = getattr(m, "ALLOWED", {}) if m else {}
-    encontrados["classequip"] = bool(_CLASSEQ_ALLOWED)
-
-    m = _mod("skilltree")
-    SKILL_REQS = getattr(m, "REQS", {}) if m else {}
-    encontrados["skilltree"] = bool(SKILL_REQS)
+    _STATS_RAW = _tabla("itemstats", "STATS")
+    _CLASSEQ_ALLOWED = _tabla("classequip", "ALLOWED")
+    SKILL_REQS = _tabla("skilltree", "REQS")
 
     set_names_lang(NAMES_LANG)
     return encontrados

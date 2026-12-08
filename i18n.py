@@ -605,6 +605,50 @@ T = {
         "zh": "游戏数据已加载。",
         "ko": "게임 데이터를 불러왔습니다.",
     },
+    "data_items": {
+        "es": "nombres de objetos", "en": "item names",
+        "ja": "アイテム名", "zh": "物品名称", "ko": "아이템 이름",
+    },
+    "data_skills": {
+        "es": "habilidades", "en": "skills",
+        "ja": "スキル", "zh": "技能", "ko": "스킬",
+    },
+    "data_faces": {
+        "es": "retratos", "en": "portraits",
+        "ja": "立ち絵", "zh": "立绘", "ko": "일러스트",
+    },
+    "data_missing_list": {
+        "es": "Falta: {lista}.",
+        "en": "Missing: {lista}.",
+        "ja": "不足: {lista}",
+        "zh": "缺少：{lista}",
+        "ko": "없음: {lista}",
+    },
+    "data_found_list": {
+        "es": "Ya cargado: {lista}.",
+        "en": "Already loaded: {lista}.",
+        "ja": "読み込み済み: {lista}",
+        "zh": "已加载：{lista}",
+        "ko": "이미 로드됨: {lista}",
+    },
+    "data_reload": {
+        "es": "Recargar datos", "en": "Reload data",
+        "ja": "データを再読み込み", "zh": "重新加载数据", "ko": "데이터 다시 불러오기",
+    },
+    "data_still_missing": {
+        "es": "Sigue faltando: {lista}.\n\nComprueba que el extractor terminó sin errores.",
+        "en": "Still missing: {lista}.\n\nCheck that the extractor finished without errors.",
+        "ja": "まだ不足しています: {lista}\n\n抽出器がエラーなく終了したか確認してください。",
+        "zh": "仍然缺少：{lista}\n\n请确认提取器已无错误地完成。",
+        "ko": "아직 없음: {lista}\n\n추출기가 오류 없이 끝났는지 확인하세요.",
+    },
+    "data_no_faces": {
+        "es": "Faltan los retratos (opcional): ejecuta el extractor para verlos.",
+        "en": "Portraits missing (optional): run the extractor to get them.",
+        "ja": "立ち絵がありません（任意）：抽出器を実行してください。",
+        "zh": "缺少立绘（可选）：运行提取器即可获取。",
+        "ko": "일러스트 없음(선택): 추출기를 실행하세요.",
+    },
     "data_open_folder": {
         "es": "Abrir la carpeta",
         "en": "Open folder",
