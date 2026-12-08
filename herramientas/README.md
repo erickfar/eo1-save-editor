@@ -15,8 +15,9 @@ pip install UnityPy
 
 ## Forma fácil: el extractor
 
-Si solo quieres usar el editor, descarga `EO1HD_Extractor.zip` de la página de
-*Releases*. Es una ventana que ejecuta todos estos scripts en orden.
+Si solo quieres usar el editor, descarga `EO1HD_SaveEditor_portable.zip` de la
+página de *Releases*: incluye `EO1HD_Extractor.exe`, una ventana que ejecuta todos
+estos scripts en orden (textos, retratos, nombres, equipo y árbol de habilidades).
 
 ## Uso manual
 

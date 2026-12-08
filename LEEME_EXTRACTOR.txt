@@ -9,26 +9,23 @@ extrae automaticamente para ti.
 
 Como se usa
 -----------
-1. Ten el editor descomprimido en una carpeta:
-      EO1HD_SaveEditor.exe
-      _internal\
-
-2. Copia EO1HD_Extractor.exe EN ESA MISMA CARPETA:
+Ya viene dentro del paquete, junto al editor:
 
       EO1HD_SaveEditor.exe
       EO1HD_Extractor.exe     <- este programa
       _internal\
 
-3. Ejecuta EO1HD_Extractor.exe.
+1. Ejecuta EO1HD_Extractor.exe.
    - Detecta solo la carpeta del juego. Si no la encuentra, pulsa
      "Examinar..." y eligela (la carpeta que contiene "Etrian Odyssey_Data").
    - Pulsa "Extraer todo" y espera uno o dos minutos.
 
-4. Abre EO1HD_SaveEditor.exe. Si ya lo tenias abierto, cierra y vuelve a
+2. Abre EO1HD_SaveEditor.exe. Si ya lo tenias abierto, cierra y vuelve a
    abrirlo (o usa "Abrir el extractor" desde el aviso: al terminar, el
    editor recarga los datos solo).
 
-No hay que descomprimir nada mas: este programa es un unico archivo.
+No hay que copiar ni descomprimir nada: este programa es un unico archivo y
+los datos se escriben en su misma carpeta.
 
 Que genera (junto a el, es decir, junto al editor)
 --------------------------------------------------
@@ -56,11 +53,12 @@ EO1 HD · DATA EXTRACTOR (English)
 The editor needs data that only exists in your copy of the game. This tool
 extracts it for you.
 
-1. Have the editor unzipped in a folder (EO1HD_SaveEditor.exe + _internal\).
-2. Copy EO1HD_Extractor.exe INTO that same folder.
-3. Run EO1HD_Extractor.exe, check the game folder and press "Extract
+1. It already ships inside the package, next to the editor
+   (EO1HD_SaveEditor.exe + EO1HD_Extractor.exe + _internal\).
+2. Run EO1HD_Extractor.exe, check the game folder and press "Extract
    everything". It takes a minute or two.
-4. Run the editor again.
+3. Run the editor (or press "Open the extractor" in its notice: the editor
+   reloads the data when the extractor finishes).
 
 It is a single file: there is nothing else to unzip. The data is written next
 to the program, that is, next to the editor: textlabels\, portraits\,
