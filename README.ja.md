@@ -41,34 +41,67 @@
 ## 使い方
 
 
-### ポータブル版を使う場合（通常）
+### ソースから実行する場合（上級者向け）
 
-1. **`EO1HD_SaveEditor_portable.zip`** をダウンロードして展開します（すべて同じ場所）。
-2. 中の **`EO1HD_Extractor.exe`** を実行します。
-   - ゲームのフォルダは自動で検出されます（見つからない場合は「参照…」で選択）。
-   - **「すべて抽出」** を押して 1〜2 分待ちます。
-3. **`EO1HD_SaveEditor.exe`** を開きます。
+**必要なもの**
 
+- **Python 3.10 以上**（Tcl/Tk 付き。Windows のインストーラに含まれます）。
+- エディタ本体に追加ライブラリは**不要**です。
+- データ抽出のみ: `pip install UnityPy`。
+
+**必要なファイル**（最初の 4 つは必須。1 つだけコピーすると `ModuleNotFoundError` になります）
+
+| ファイル | 役割 |
+|---|---|
+| `eo1_editor.py` | 本体（暗号化・セーブ・装備・レベル・コマンドライン） |
+| `i18n.py` | 5 言語の UI テキスト |
+| `levelup_data.py` | 成長テーブル（無いとレベル再計算ができません） |
+| `eo1_editor_gui.py` | エディタのウィンドウ |
+| `herramientas/` | 任意: ゲームデータの抽出 |
+| `itemnames.py` など / `portraits/` | 任意: 生成されたデータ |
+
+**取得と実行**
+
+```bash
+git clone https://github.com/erickfar/eo1-save-editor.git
+cd eo1-save-editor
+
+python eo1_editor.py                 # ヘルプとセーブ形式
+python eo1_editor.py list  "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+python eo1_editor.py gold  "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+python eo1_editor.py bag   "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+
+python eo1_editor_gui.py             # ウィンドウ（セーブは自動検出）
 ```
-EO1HD_SaveEditor.exe        エディタ
-EO1HD_Extractor.exe         データ生成（初回のみ）
-_internal\                  エディタのみに付属
-textlabels\  portraits\     エクストラクタが作成
-itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
+
+**コンソールからデータを生成**（任意。無くてもエディタは動きますが名前と立ち絵が出ません）。
+リポジトリの**ルート**で、この順に実行します:
+
+```bash
+pip install UnityPy
+
+python herramientas/dump_textlabels.py     # textlabels/ を作成
+python herramientas/gen_itemnames.py       # itemnames.py
+python herramientas/gen_skillnames.py      # skillnames.py
+python herramientas/gen_classnames.py      # classnames.py
+python herramientas/gen_itemstats.py       # itemstats.py
+python herramientas/gen_classequip.py      # classequip.py
+python herramientas/extract_portraits.py   # portraits/ を作成
 ```
 
-データが足りない場合、エディタが起動時に知らせて **「エクストラクタを開く」**
-を表示します。エクストラクタの各ボタンで一部だけ再実行することもできます。
+スキルツリー（`skilltree.py`）は `gen_skilltree_wiki.py` で生成します。`wiki_<class>.txt`
+が必要です（ウィンドウ版の抽出器が自動でダウンロードします）。
 
-### ソースから実行する場合
+**よくあるエラー**
 
-``bash
-python eo1_editor.py list  "<path>/EOHD_game01.bin"
-python eo1_editor.py gold  "<path>/EOHD_game01.bin>"
-python eo1_editor.py bag   "<path>/EOHD_game01.bin"
-
-python eo1_editor_gui.py            # GUI
-```
+| メッセージ | 原因と対処 |
+|---|---|
+| `No module named 'i18n'` | エディタだけコピーした → `i18n.py` もコピー |
+| `No module named 'levelup_data'` | `levelup_data.py` が無い（レベル再計算不可） |
+| `No module named 'UnityPy'` | `pip install UnityPy`（ツールのみ） |
+| `No module named 'tkinter'` | Tcl/Tk 無しの Python → 再インストール |
+| `no encuentro los nombres de objetos` | 先に `herramientas/gen_itemnames.py` |
+| `no encuentro textlabels\...` | 先に `herramientas/dump_textlabels.py` |
 
 GUI は既定で `%APPDATA%\SEGA\EOHD\Steam\<steamid>\` のセーブを探します。
 

@@ -68,15 +68,68 @@ Si te falta algún dato, el editor te avisa al abrirlo y te ofrece
 del extractor (*Textos*, *Nombres*, *Equipo por clase*, *Árbol de habilidades*,
 *Retratos*).
 
-### Si prefieres ejecutarlo desde el código
+### Ejecutar desde el código (avanzado)
+
+**Requisitos**
+
+- Python **3.10 o superior** con Tcl/Tk (el instalador de Windows lo incluye).
+- El editor **no necesita ninguna librería extra**.
+- Solo para extraer datos: `pip install UnityPy`.
+
+**Archivos que necesitas** (los cuatro primeros son obligatorios; no copies solo
+alguno, o verás `ModuleNotFoundError`):
+
+| Archivo | Para qué |
+|---|---|
+| `eo1_editor.py` | núcleo: cifrado, guardados, equipo, niveles, línea de comandos |
+| `i18n.py` | textos de la interfaz en los 5 idiomas |
+| `levelup_data.py` | tabla de crecimiento (sin él no recalcula niveles) |
+| `eo1_editor_gui.py` | la ventana del editor |
+| `herramientas/` | *opcional*: extraer los datos del juego |
+| `itemnames.py`, `skillnames.py`, `classnames.py`, `itemstats.py`, `classequip.py`, `skilltree.py`, `portraits/` | *opcional*: datos generados (nombres, árbol, retratos) |
+
+**Clonar y ejecutar**
 
 ```bash
-python eo1_editor.py list  "<ruta>/EOHD_game01.bin"
-python eo1_editor.py gold  "<ruta>/EOHD_game01.bin"
-python eo1_editor.py bag   "<ruta>/EOHD_game01.bin"
+git clone https://github.com/erickfar/eo1-save-editor.git
+cd eo1-save-editor
 
-python eo1_editor_gui.py            # interfaz gráfica
+python eo1_editor.py                 # ayuda y formato del guardado
+python eo1_editor.py list  "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+python eo1_editor.py gold  "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+python eo1_editor.py bag   "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+
+python eo1_editor_gui.py             # ventana (busca los saves solo)
 ```
+
+**Generar los datos desde la consola** (opcional; sin ellos el editor funciona sin
+nombres ni retratos). Ejecuta desde la **raíz del repositorio**, en este orden:
+
+```bash
+pip install UnityPy
+
+python herramientas/dump_textlabels.py     # crea textlabels/
+python herramientas/gen_itemnames.py       # itemnames.py
+python herramientas/gen_skillnames.py      # skillnames.py
+python herramientas/gen_classnames.py      # classnames.py
+python herramientas/gen_itemstats.py       # itemstats.py
+python herramientas/gen_classequip.py      # classequip.py
+python herramientas/extract_portraits.py   # crea portraits/
+```
+
+El árbol de habilidades (`skilltree.py`) se genera con `gen_skilltree_wiki.py`, que
+necesita las páginas `wiki_<clase>.txt` (el extractor con ventana las descarga solo).
+
+**Errores frecuentes**
+
+| Mensaje | Causa y solución |
+|---|---|
+| `No module named 'i18n'` | Copiaste solo el editor. Copia también `i18n.py` |
+| `No module named 'levelup_data'` | Falta `levelup_data.py` (los niveles no se recalculan) |
+| `No module named 'UnityPy'` | `pip install UnityPy` (solo para las herramientas) |
+| `No module named 'tkinter'` | Python instalado sin Tcl/Tk: reinstálalo marcando esa opción |
+| `no encuentro los nombres de objetos (itemnames.py)` | Ejecuta antes `herramientas/gen_itemnames.py` |
+| `no encuentro textlabels\...` | Ejecuta antes `herramientas/dump_textlabels.py` |
 
 La interfaz busca por defecto los guardados en
 `%APPDATA%\SEGA\EOHD\Steam\<steamid>\`.

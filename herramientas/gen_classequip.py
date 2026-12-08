@@ -8,15 +8,28 @@ import os
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI)
-sys.path.insert(0, os.getcwd())
+# la raiz del repositorio (donde estan eo1_editor.py y los datos generados)
+RAIZ = os.path.dirname(AQUI)
+for ruta in (AQUI, RAIZ, os.getcwd()):
+    if ruta not in sys.path:
+        sys.path.insert(0, ruta)
 
 
 def main():
     import eo1_editor as E
     from wiki_rules import REGLAS, clases
 
+    # los nombres pueden estar en la carpeta actual o en la raiz del repositorio
+    carpeta = os.getcwd()
+    if not os.path.exists(os.path.join(carpeta, "itemnames.py")):
+        carpeta = RAIZ
+    E.load_data(carpeta)
     E.set_names_lang("en")
+    if not E.NAMES:
+        raise SystemExit(
+            "no encuentro los nombres de objetos (itemnames.py).\n"
+            "ejecuta antes: python herramientas/gen_itemnames.py\n"
+            "(y antes de eso: python herramientas/dump_textlabels.py)")
 
     por_nombre = {}
     for item in range(1, 3100):

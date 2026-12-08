@@ -12,11 +12,17 @@ import os
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI)
-sys.path.insert(0, os.getcwd())
+RAIZ = os.path.dirname(AQUI)
+for ruta in (AQUI, RAIZ, os.getcwd()):
+    if ruta not in sys.path:
+        sys.path.insert(0, ruta)
 import eo1_editor as E
 from parse_wiki_skills import PAGINAS, parsear
 
+_carpeta_datos = os.getcwd()
+if not os.path.exists(os.path.join(_carpeta_datos, "skillnames.py")):
+    _carpeta_datos = RAIZ
+E.load_data(_carpeta_datos)
 E.set_names_lang("en")
 
 # como llama la wiki a algunas habilidades en los prerrequisitos

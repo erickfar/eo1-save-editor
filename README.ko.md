@@ -41,36 +41,69 @@
 ## 사용 방법
 
 
-### 포터블 버전 사용 (일반적인 방법)
+### 소스에서 실행하는 경우 (고급)
 
-1. **`EO1HD_SaveEditor_portable.zip`** 을 내려받아 압축을 풉니다 (모두 같은 폴더).
-2. 안에 있는 **`EO1HD_Extractor.exe`** 를 실행합니다.
-   - 게임 폴더는 자동으로 찾습니다 (없으면 "찾아보기…"로 선택).
-   - **"모두 추출"** 을 누르고 1~2분 기다립니다.
-3. **`EO1HD_SaveEditor.exe`** 를 엽니다.
+**요구 사항**
 
+- **Python 3.10 이상**, Tcl/Tk 포함(Windows 설치 프로그램에 포함됨).
+- 편집기 자체에는 추가 라이브러리가 **필요 없습니다**.
+- 데이터 추출에만: `pip install UnityPy`.
+
+**필요한 파일** (앞의 4개는 필수. 하나만 복사하면 `ModuleNotFoundError` 발생)
+
+| 파일 | 역할 |
+|---|---|
+| `eo1_editor.py` | 핵심: 암호화, 세이브, 장비, 레벨, 명령줄 |
+| `i18n.py` | 5개 언어 UI 텍스트 |
+| `levelup_data.py` | 성장표 (없으면 레벨 재계산 불가) |
+| `eo1_editor_gui.py` | 편집기 창 |
+| `herramientas/` | 선택: 게임 데이터 추출 |
+| `itemnames.py` 등 / `portraits/` | 선택: 생성된 데이터 |
+
+**받아서 실행**
+
+```bash
+git clone https://github.com/erickfar/eo1-save-editor.git
+cd eo1-save-editor
+
+python eo1_editor.py                 # 도움말 및 세이브 형식
+python eo1_editor.py list  "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+python eo1_editor.py gold  "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+python eo1_editor.py bag   "%APPDATA%\SEGA\EOHD\Steam\<SteamID64>\EOHD_game01.bin"
+
+python eo1_editor_gui.py             # 창 (세이브 자동 검색)
 ```
-EO1HD_SaveEditor.exe        편집기
-EO1HD_Extractor.exe         데이터 생성 (처음 한 번만)
-_internal\                  편집기에만 포함
-textlabels\  portraits\     추출기가 생성
-itemnames.py skillnames.py classnames.py itemstats.py classequip.py skilltree.py
+
+**명령줄에서 데이터 생성** (선택. 없어도 편집기는 동작하지만 이름과 일러스트가 없습니다).
+저장소 **루트**에서 순서대로 실행합니다:
+
+```bash
+pip install UnityPy
+
+python herramientas/dump_textlabels.py     # textlabels/ 생성
+python herramientas/gen_itemnames.py       # itemnames.py
+python herramientas/gen_skillnames.py      # skillnames.py
+python herramientas/gen_classnames.py      # classnames.py
+python herramientas/gen_itemstats.py       # itemstats.py
+python herramientas/gen_classequip.py      # classequip.py
+python herramientas/extract_portraits.py   # portraits/ 생성
 ```
 
-데이터가 없으면 편집기가 시작할 때 알려 주고 **"추출기 열기"** 를 제공합니다.
-추출기의 각 버튼으로 한 단계만 다시 실행할 수도 있습니다.
+스킬 트리(`skilltree.py`)는 `gen_skilltree_wiki.py` 로 생성하며 `wiki_<class>.txt` 가
+필요합니다 (창 버전 추출기가 자동으로 내려받습니다).
 
-### 소스에서 실행하는 경우
+**자주 나는 오류**
 
-``bash
-python eo1_editor.py list  "<path>/EOHD_game01.bin"
-python eo1_editor.py gold  "<path>/EOHD_game01.bin>"
-python eo1_editor.py bag   "<path>/EOHD_game01.bin"
+| 메시지 | 원인과 해결 |
+|---|---|
+| `No module named 'i18n'` | 편집기만 복사함 → `i18n.py` 도 복사 |
+| `No module named 'levelup_data'` | `levelup_data.py` 없음 (레벨 재계산 불가) |
+| `No module named 'UnityPy'` | `pip install UnityPy` (도구 전용) |
+| `No module named 'tkinter'` | Tcl/Tk 없는 Python → 재설치 |
+| `no encuentro los nombres de objetos` | 먼저 `herramientas/gen_itemnames.py` |
+| `no encuentro textlabels\...` | 먼저 `herramientas/dump_textlabels.py` |
 
-python eo1_editor_gui.py            # 그래픽 인터페이스
-```
-
-인터페이스는 기본적으로 `%APPDATA%\SEGA\EOHD\Steam\<steamid>\`에서 세이브를 찾습니다.
+인터페이스는 기본적으로 `%APPDATA%\SEGA\EOHD\Steam\<steamid>\` 에서 세이브를 찾습니다.
 
 ## 게임 데이터에 대한 중요 안내
 
