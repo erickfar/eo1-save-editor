@@ -56,19 +56,31 @@ def main(juego=None, salida="portraits"):
 
     env = UnityPy.load(bundle)
     os.makedirs(salida, exist_ok=True)
+    vistos = fallos = 0
+    primer_error = ""
     n = 0
     for o in env.objects:
         if o.type.name != "Texture2D":
             continue
+        vistos += 1
         d = o.read()
-        nombre = getattr(d, "m_Name", f"tex{n}")
+        nombre = getattr(d, "m_Name", f"tex{vistos}")
         try:
             img = d.image
-        except Exception:
+        except Exception as e:
+            fallos += 1
+            if not primer_error:
+                primer_error = f"{nombre}: {type(e).__name__}: {e}"
             continue
         limpio = "".join(c if c.isalnum() or c in "._-" else "_" for c in str(nombre))[:60]
         img.save(os.path.join(salida, limpio + ".png"))
         n += 1
+    print(f"{vistos} texturas encontradas, {fallos} no se pudieron leer")
+    if vistos == 0:
+        print("  el bundle no contiene texturas; prueba a ejecutar de nuevo como administrador")
+    if primer_error:
+        print("  primer error: " + primer_error)
+        print("  (si es de decodificacion, faltan las librerias de texturas)")
     print(f"{n} retratos guardados en {salida}/")
     return n
 

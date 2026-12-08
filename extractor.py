@@ -177,17 +177,35 @@ class Extractor(tk.Tk):
             self.btn_todo.state(["!disabled"])
 
     # ------------------------------------------------------------ pasos
+    def _capturar(self, fn, *args):
+        """Ejecuta una herramienta y vuelca su salida al registro.
+
+        Los prints de las herramientas se perderian: el exe es de ventana y no
+        tiene consola.
+        """
+        import contextlib
+        import io as _io
+        buf = _io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            resultado = fn(*args)
+        for linea in buf.getvalue().splitlines():
+            if linea.strip():
+                self.escribir("  " + linea)
+        return resultado
+
     def paso_textos(self, juego):
         self.escribir("• Extrayendo textos del juego…")
         import dump_textlabels
-        n = dump_textlabels.main(juego)
-        self.escribir(f"  {n} archivos de texto guardados en textlabels/")
+        self._capturar(dump_textlabels.main, juego)
 
     def paso_retratos(self, juego):
         self.escribir("• Extrayendo retratos…")
         import extract_portraits
-        n = extract_portraits.main(juego)
-        self.escribir(f"  {n} retratos guardados en portraits/")
+        n = self._capturar(extract_portraits.main, juego)
+        if n:
+            self.escribir(f"  ✔ {n} retratos guardados")
+        else:
+            self.escribir("  ✘ no se pudo extraer ningún retrato (ver arriba)")
 
     def paso_nombres(self):
         self.escribir("• Generando nombres (objetos, habilidades, clases)…")
@@ -196,16 +214,14 @@ class Extractor(tk.Tk):
         import gen_classnames
         import gen_itemstats
         for mod in (gen_itemnames, gen_skillnames, gen_classnames, gen_itemstats):
-            mod.main()
-            self.escribir(f"  {mod.__name__}.py listo")
+            self._capturar(mod.main)
 
     def paso_equipo(self):
         self.escribir("• Generando restricciones de equipo por clase…")
         import eo1_editor as E
         E.load_data(AQUI)
         import gen_classequip
-        gen_classequip.main()
-        self.escribir("  classequip.py listo")
+        self._capturar(gen_classequip.main)
 
     def paso_arbol(self):
         self.escribir("• Descargando el árbol de habilidades…")
@@ -223,8 +239,7 @@ class Extractor(tk.Tk):
         import eo1_editor as E
         E.load_data(AQUI)
         import gen_skilltree_wiki
-        gen_skilltree_wiki.main()
-        self.escribir("  skilltree.py listo")
+        self._capturar(gen_skilltree_wiki.main)
 
 
 if __name__ == "__main__":
